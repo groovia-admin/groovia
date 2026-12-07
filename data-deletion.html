@@ -36,7 +36,7 @@
     <div class="brand">
       <a href="index.html"><img src="assets/main-logo.png" alt="GrooVia logo" class="brand-logo"></a>
     </div>
-    <p class="header-tag">Ordering and inventory, meeting in the middle</p>
+    <p class="header-tag">WhatsApp ordering for kirana shops</p>
   </div>
 </header>
 
@@ -57,7 +57,10 @@
       <p><strong>Note:</strong> online submission is temporarily unavailable. Submitting below will open your email app with the details filled in, addressed to admin@groovia.co.in. Your request still reaches us.</p>
     </div>
 
-    <form class="legal-form" id="deletion-form" action="https://api.web3forms.com/submit" method="POST">
+    <form class="legal-form" id="deletion-form" action="https://api.web3forms.com/submit" method="POST"
+          data-fallback-email="admin@groovia.co.in"
+          data-fallback-subject="Data Deletion Request"
+          data-fallback-notice="form-fallback-notice">
       <input type="hidden" name="access_key" id="w3f-access-key" value="a51aa8ac-510b-4eca-992f-e0e2835f7292">
       <input type="hidden" name="subject" value="New Data Deletion Request">
       <input type="hidden" name="from_name" value="GrooVia data deletion form">
@@ -157,44 +160,7 @@
         </div>
     </footer>
 
-<script>
-/* The Web3Forms access key is a deployment secret. Until it is filled in, never
-   let a deletion request fail silently: fall back to a prefilled email instead. */
-(function () {
-  var PLACEHOLDER = 'YOUR_WEB3FORMS_KEY_HERE';
-  var form = document.getElementById('deletion-form');
-  var keyField = document.getElementById('w3f-access-key');
-  var notice = document.getElementById('form-fallback-notice');
-  if (!form || !keyField) return;
-
-  var key = keyField.value.trim();
-  if (key && key !== PLACEHOLDER) return; /* Configured: submit normally. */
-
-  if (notice) notice.hidden = false;
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var value = function (field) {
-      var el = form.elements[field];
-      return el && el.value ? el.value.trim() : '';
-    };
-    var body = [
-      'Data deletion request',
-      '',
-      'Full name: ' + value('name'),
-      'Registered email: ' + value('email'),
-      'Registered phone: ' + value('phone'),
-      'User type: ' + value('user_type'),
-      'Request type: ' + value('request_type'),
-      'Details: ' + (value('message') || 'Not provided')
-    ].join('\n');
-
-    window.location.href = 'mailto:admin@groovia.co.in'
-      + '?subject=' + encodeURIComponent('Data Deletion Request')
-      + '&body=' + encodeURIComponent(body);
-  });
-})();
-</script>
+<script src="assets/form-fallback.js"></script>
 
 </body>
 

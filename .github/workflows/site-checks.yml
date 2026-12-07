@@ -1,0 +1,64 @@
+name: Site checks
+
+# The site is served straight from the default branch with no build step, so a
+# broken link or a dead form key goes live the moment it is merged. These checks
+# are the only thing between a bad commit and production.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links, placeholders and sitemap
+        run: python3 .github/scripts/check_site.py
+
+      - name: Check every page is well-formed HTML
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          from html.parser import HTMLParser
+
+          VOID = {"area","base","br","col","embed","hr","img","input","link",
+                  "meta","param","source","track","wbr"}
+          bad = []
+
+          class Checker(HTMLParser):
+              def __init__(self, name):
+                  super().__init__(convert_charrefs=True)
+                  self.name, self.stack = name, []
+              def handle_starttag(self, tag, attrs):
+                  if tag not in VOID:
+                      self.stack.append((tag, self.getpos()[0]))
+              def handle_endtag(self, tag):
+                  if tag in VOID:
+                      return
+                  if not self.stack:
+                      bad.append(f"{self.name}:{self.getpos()[0]}: </{tag}> with nothing open")
+                  elif self.stack[-1][0] != tag:
+                      open_tag, line = self.stack[-1]
+                      bad.append(f"{self.name}:{self.getpos()[0]}: </{tag}> closes <{open_tag}> opened on line {line}")
+                      self.stack.pop()
+                  else:
+                      self.stack.pop()
+
+          for path in sorted(glob.glob("*.html")):
+              c = Checker(path)
+              c.feed(open(path, encoding="utf-8").read())
+              for tag, line in c.stack:
+                  bad.append(f"{path}:{line}: <{tag}> is never closed")
+
+          if bad:
+              print("\n".join("  " + b for b in bad), file=sys.stderr)
+              sys.exit(1)
+          print("HTML structure OK.")
+          PY

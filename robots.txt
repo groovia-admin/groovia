@@ -1,0 +1,12 @@
+# https://groovia.co.in
+# Ordering happens on WhatsApp after scanning a QR code at the shop.
+# This site is only the public information and signup page.
+
+User-agent: *
+Allow: /
+
+# The two form confirmation pages carry <meta name="robots" content="noindex">.
+# They are deliberately NOT blocked here: a blocked page is never fetched, so
+# its noindex would never be read.
+
+Sitemap: https://groovia.co.in/sitemap.xml

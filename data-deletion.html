@@ -1,60 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Deletion Request — GrooVia</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #334155; max-width: 600px; margin: 40px auto; padding: 20px; }
-        .form-box { border: 1px solid #e2e8f0; padding: 30px; border-radius: 12px; background: #f8fafc; }
-        h1 { color: #0f172a; margin-bottom: 8px; }
-        p { margin-bottom: 24px; font-size: 14px; }
-        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-        button { background: #2A8C8C; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; width: 100%; }
-        button:hover { background: #237676; }
-        .back-link { display: block; margin-top: 20px; text-align: center; color: #64748b; text-decoration: none; font-size: 13px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Deletion Request — GrooVia</title>
+<meta name="description" content="Request deletion of your GrooVia account or personal data. Submit the form or email admin@groovia.co.in — we respond within 30 days.">
+<link rel="canonical" href="https://groovia.co.in/data-deletion.html">
+<meta name="theme-color" content="#2A8C8C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GrooVia">
+<meta property="og:url" content="https://groovia.co.in/data-deletion.html">
+<meta property="og:title" content="Data Deletion Request — GrooVia">
+<meta property="og:description" content="Request deletion of your GrooVia account or personal data. We respond within 30 days.">
+<meta property="og:image" content="https://groovia.co.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Deletion Request — GrooVia">
+<meta name="twitter:description" content="Request deletion of your GrooVia account or personal data. We respond within 30 days.">
+<meta name="twitter:image" content="https://groovia.co.in/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 </head>
+
 <body>
-    <div class="form-box">
-        <h1>Request Data Deletion</h1>
-        <p>Fill out this form to request removal of your account or personal data from GrooVia.</p>
-        
-        <!-- Form linked to your admin email via Web3Forms -->
-        <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE">
-            <input type="hidden" name="subject" value="New Data Deletion Request">
 
-            <label>Full Name</label>
-            <input type="text" name="name" required>
-
-            <label>Registered Email</label>
-            <input type="email" name="email" required>
-
-            <label>Registered Phone Number</label>
-            <input type="tel" name="phone" required>
-
-            <label>User Type</label>
-            <select name="user_type">
-                <option value="Merchant">Merchant (Shop Owner)</option>
-                <option value="Customer">End Customer (Shopper)</option>
-            </select>
-
-            <label>Request Type</label>
-            <select name="request_type">
-                <option value="Full Account Deletion">Full Account Deletion</option>
-                <option value="Specific Data Removal">Specific Data Removal</option>
-            </select>
-
-            <label>Reason (Optional)</label>
-            <textarea name="message" rows="3"></textarea>
-
-            <button type="submit">Submit Request</button>
-        </form>
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <a href="index.html"><img src="assets/main-logo.png" alt="GrooVia logo" class="brand-logo"></a>
     </div>
-    <a href="index.html" class="back-link">← Back to Homepage</a>
+    <p class="header-tag">Ordering and inventory, meeting in the middle</p>
+  </div>
+</header>
+
+<!-- ===== DELETION REQUEST ===== -->
+<main class="legal">
+  <div class="wrap legal-wrap">
+
+    <a href="index.html" class="legal-back">&larr; Back to home</a>
+
+    <h1>Request Data Deletion</h1>
+    <p class="legal-updated">Under the Digital Personal Data Protection Act, 2023</p>
+
+    <p>Use this form to request removal of your GrooVia account or personal data. We verify each request against the name and phone number on record, then process it within <strong>30 days</strong>.</p>
+
+    <p>Some records may be retained for legally mandated periods (such as tax or financial records) as required by Indian law. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+
+    <div class="form-notice" id="form-fallback-notice" hidden>
+      <p><strong>Note:</strong> online submission is temporarily unavailable. Submitting below will open your email app with the details filled in, addressed to admin@groovia.co.in. Your request still reaches us.</p>
+    </div>
+
+    <form class="legal-form" id="deletion-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" id="w3f-access-key" value="YOUR_WEB3FORMS_KEY_HERE">
+      <input type="hidden" name="subject" value="New Data Deletion Request">
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Registered email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Registered phone number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+        <p class="hint">The WhatsApp number you placed orders from, so we can match your records.</p>
+      </div>
+
+      <div class="field">
+        <label for="user_type">I am a</label>
+        <select id="user_type" name="user_type">
+          <option value="Merchant">Shop owner (merchant)</option>
+          <option value="Customer">Customer (shopper)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="request_type">What should we delete</label>
+        <select id="request_type" name="request_type">
+          <option value="Full Account Deletion">My whole account and all data</option>
+          <option value="Specific Data Removal">Specific data only (describe below)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Details or reason <span class="optional">(optional)</span></label>
+        <textarea id="message" name="message" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">Submit request</button>
+    </form>
+
+    <p>Prefer email? Write to <a href="mailto:admin@groovia.co.in?subject=Data%20Deletion%20Request">admin@groovia.co.in</a> with your registered name and phone number, and we will handle it the same way.</p>
+
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
 <footer class="site-footer">
         <div class="wrap footer-inner">
             <img src="assets/main-logo.png" alt="GrooVia logo" class="footer-logo" />
@@ -76,7 +128,7 @@
               text-decoration: none;
               margin: 0 12px;
               font-size: 14px;
-            ">Terms & Conditions</a>
+            ">Terms &amp; Conditions</a>
                 <span style="color: rgba(255, 255, 255, 0.3)">|</span>
                 <a href="privacy-policy.html" style="
               color: #7dd3c0;
@@ -98,9 +150,50 @@
               margin: 0 12px;
               font-size: 14px;
             ">Data Deletion</a>
-           
+
             </div>
         </div>
     </footer>
+
+<script>
+/* The Web3Forms access key is a deployment secret. Until it is filled in, never
+   let a deletion request fail silently: fall back to a prefilled email instead. */
+(function () {
+  var PLACEHOLDER = 'YOUR_WEB3FORMS_KEY_HERE';
+  var form = document.getElementById('deletion-form');
+  var keyField = document.getElementById('w3f-access-key');
+  var notice = document.getElementById('form-fallback-notice');
+  if (!form || !keyField) return;
+
+  var key = keyField.value.trim();
+  if (key && key !== PLACEHOLDER) return; /* Configured: submit normally. */
+
+  if (notice) notice.hidden = false;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = function (field) {
+      var el = form.elements[field];
+      return el && el.value ? el.value.trim() : '';
+    };
+    var body = [
+      'Data deletion request',
+      '',
+      'Full name: ' + value('name'),
+      'Registered email: ' + value('email'),
+      'Registered phone: ' + value('phone'),
+      'User type: ' + value('user_type'),
+      'Request type: ' + value('request_type'),
+      'Details: ' + (value('message') || 'Not provided')
+    ].join('\n');
+
+    window.location.href = 'mailto:admin@groovia.co.in'
+      + '?subject=' + encodeURIComponent('Data Deletion Request')
+      + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+
 </body>
+
 </html>

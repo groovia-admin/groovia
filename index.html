@@ -4,23 +4,23 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GrooVia — Ordering and inventory, made simple</title>
+    <title>GrooVia — WhatsApp ordering for your kirana shop</title>
     <meta name="description"
-        content="GrooVia is an online ordering platform that works without an app download, and helps vendors manage their inventory in real time." />
+        content="GrooVia gives your kirana shop a QR code customers scan to order. Orders arrive on WhatsApp, and your stock updates as they come in. No app to install." />
     <link rel="canonical" href="https://groovia.co.in/">
     <meta name="theme-color" content="#2A8C8C">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="GrooVia">
     <meta property="og:url" content="https://groovia.co.in/">
-    <meta property="og:title" content="GrooVia — Ordering and inventory, made simple">
-    <meta property="og:description" content="GrooVia is an online ordering platform that works without an app download, and helps vendors manage their inventory in real time.">
+    <meta property="og:title" content="GrooVia — WhatsApp ordering for your kirana shop">
+    <meta property="og:description" content="GrooVia gives your kirana shop a QR code customers scan to order. Orders arrive on WhatsApp, and your stock updates as they come in. No app to install.">
     <meta property="og:image" content="https://groovia.co.in/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="GrooVia — one platform, two sides of the same order.">
+    <meta property="og:image:alt" content="GrooVia — WhatsApp ordering for your kirana shop.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GrooVia — Ordering and inventory, made simple">
-    <meta name="twitter:description" content="GrooVia is an online ordering platform that works without an app download, and helps vendors manage their inventory in real time.">
+    <meta name="twitter:title" content="GrooVia — WhatsApp ordering for your kirana shop">
+    <meta name="twitter:description" content="GrooVia gives your kirana shop a QR code customers scan to order. Orders arrive on WhatsApp, and your stock updates as they come in. No app to install.">
     <meta name="twitter:image" content="https://groovia.co.in/assets/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,15 +37,18 @@
     <header class="site-header">
         <div class="wrap header-inner">
             <div class="brand">
-  <img src="assets/main-logo.png" alt="GrooVia logo" class="brand-logo">
-</div>
-<nav style="display: flex; gap: 20px; align-items: center;">
-  <a href="terms-and-condition.html" style="color: #2A8C8C; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 16px; border: 1.5px solid #2A8C8C; border-radius: 8px;">Terms</a>
-  <a href="privacy-policy.html" style="color: #2A8C8C; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 16px; border: 1.5px solid #2A8C8C; border-radius: 8px;">Privacy</a>
-  <a href="mailto:admin@groovia.co.in" style="color: #2A8C8C; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 16px; border: 1.5px solid #2A8C8C; border-radius: 8px;">Contact</a>
-</nav>
+                <img src="assets/main-logo.png" alt="GrooVia logo" class="brand-logo">
+            </div>
+            <nav class="site-nav" aria-label="Main">
+                <a href="#how-it-works">How it works</a>
+                <a href="terms-and-condition.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="#signup" class="nav-cta">Get your shop set up</a>
+            </nav>
         </div>
     </header>
+
+    <main>
     <!-- ===== HERO ===== -->
     <section class="hero">
         <svg class="hero-lines" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
@@ -59,229 +62,217 @@
                 opacity="0.14" />
         </svg>
         <div class="wrap hero-inner">
-            <h1>One platform.<br />Two sides of the same order.</h1>
+            <h1>Take orders on WhatsApp.<br />Know what's in stock.</h1>
             <p class="hero-sub">
-                GrooVia connects customers and vendors directly in the browser — no
-                app to download, and no inventory left to guesswork.
+                GrooVia gives your shop a QR code. Customers scan it, browse your
+                catalogue and place an order — and the order reaches you on
+                WhatsApp, the app you already use all day.
             </p>
-            <div class="hero-split">
-                <div class="hero-split-item">
-                    <span class="eyebrow eyebrow-customer">For customers</span>
-                    <p>Order in seconds, right from a link.</p>
-                </div>
-                <div class="hero-divider" aria-hidden="true"></div>
-                <div class="hero-split-item">
-                    <span class="eyebrow eyebrow-vendor">For vendors</span>
-                    <p>Watch stock and sales update live.</p>
-                </div>
+            <div class="hero-actions">
+                <a href="#signup" class="hero-cta">Get your shop set up</a>
+                <p class="hero-aside">No app to install — for you or your customers.</p>
             </div>
         </div>
     </section>
-    <!-- ===== CUSTOMER BENEFITS ===== -->
-    <section class="benefits" id="customers">
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="benefits benefits-alt" id="how-it-works">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-customer">For customers</span>
-                <h2>Ordering, without the extra download</h2>
+                <span class="eyebrow eyebrow-vendor">For shopkeepers</span>
+                <h2>From counter to WhatsApp in four steps</h2>
                 <p class="section-sub">
-                    Open a link, browse, and order. GrooVia runs entirely in the
-                    browser, so there's nothing to install and nothing to update.
+                    Setting up is a conversation, not a project. You keep working the
+                    way you already do.
                 </p>
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="icon icon-customer" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <rect x="14" y="6" width="20" height="36" rx="4" stroke="#2A8C8C" stroke-width="2.2" />
-                            <line x1="20" y1="38" x2="28" y2="38" stroke="#2A8C8C" stroke-width="2.2"
-                                stroke-linecap="round" />
-                            <path d="M17 16 L38 16" stroke="#2A8C8C" stroke-width="2.2" stroke-linecap="round"
-                                opacity="0.35" />
-                            <line x1="17" y1="16" x2="38" y2="16" stroke="#2A8C8C" stroke-width="0" />
-                            <path d="M32 12 L40 12 L40 20" stroke="#2A8C8C" stroke-width="2.2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                            <line x1="40" y1="20" x2="32" y2="12" stroke="#2A8C8C" stroke-width="2.2" opacity="0" />
-                            <path d="M40 12 L32 20" stroke="#2A8C8C" stroke-width="2.2" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                    <h3>No app required</h3>
-                    <p>
-                        Everything happens on a normal web page. No install, no storage
-                        used, no login walls before you can even look around.
-                    </p>
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <h3>We set up your catalogue</h3>
+                    <p>Your items, your prices, your stock counts. You can change any of it later.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-customer" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <circle cx="19" cy="38" r="2.4" fill="#2A8C8C" />
-                            <circle cx="33" cy="38" r="2.4" fill="#2A8C8C" />
-                            <path d="M8 8 H13 L18 30 H35 L40 14 H15" stroke="#2A8C8C" stroke-width="2.2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>Order in a few taps</h3>
-                    <p>
-                        A simple, uncluttered ordering flow. Pick items, confirm, done —
-                        built for people who just want the order placed.
-                    </p>
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <h3>You get a QR code</h3>
+                    <p>Put it on the counter or the shutter. That is the whole shopfront.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-customer" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <circle cx="24" cy="24" r="16" stroke="#2A8C8C" stroke-width="2.2" />
-                            <path d="M24 15 V24 L30 28" stroke="#2A8C8C" stroke-width="2.2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>Real-time order status</h3>
-                    <p>
-                        Know exactly where an order stands, because it's reading the same
-                        live data the vendor is looking at.
-                    </p>
+                    <span class="step-num" aria-hidden="true">3</span>
+                    <h3>Customers scan and order</h3>
+                    <p>They browse your catalogue in the browser and send an order. Nothing to download.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-customer" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <path d="M24 6 L40 14 V24 C40 33 33 40 24 42 C15 40 8 33 8 24 V14 Z" stroke="#2A8C8C"
-                                stroke-width="2.2" stroke-linejoin="round" />
-                            <path d="M17 24 L22 29 L32 18" stroke="#2A8C8C" stroke-width="2.2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>Only what's actually available</h3>
-                    <p>
-                        Because it's tied to live vendor stock, what you see in the list
-                        is what can actually be ordered.
-                    </p>
+                    <span class="step-num" aria-hidden="true">4</span>
+                    <h3>You accept on WhatsApp</h3>
+                    <p>Accept or reject each order. Accepted orders draw down your stock counts.</p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- ===== VENDOR BENEFITS ===== -->
-    <section class="benefits benefits-alt" id="vendors">
+
+    <!-- ===== WHAT YOU GET ===== -->
+    <section class="benefits">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-vendor">For vendors</span>
-                <h2>Inventory that keeps itself honest</h2>
+                <span class="eyebrow eyebrow-vendor">What you get</span>
+                <h2>Your catalogue, your prices, your call</h2>
                 <p class="section-sub">
-                    Every order pulls straight from live stock. No end-of-day recount,
-                    no guessing what's left on the shelf.
+                    GrooVia carries the order between you and your customer. Every
+                    decision about it stays yours.
                 </p>
             </div>
             <div class="card-grid">
                 <div class="card">
-                    <div class="icon icon-vendor" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <path d="M8 16 L24 8 L40 16 L24 24 Z" stroke="#2F363F" stroke-width="2.2"
-                                stroke-linejoin="round" />
-                            <path d="M8 16 V32 L24 40 V24" stroke="#2F363F" stroke-width="2.2"
-                                stroke-linejoin="round" />
-                            <path d="M40 16 V32 L24 40" stroke="#2F363F" stroke-width="2.2" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>Live stock tracking</h3>
-                    <p>
-                        Every order updates the count instantly, so the number on screen
-                        always matches what's on the shelf.
-                    </p>
+                    <h3>You set the catalogue</h3>
+                    <p>Items, prices and stock counts are yours to set and change. Nothing is listed without you.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-vendor" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <path d="M24 4 L28 16 L24 14 L20 16 Z" fill="#2F363F" />
-                            <path d="M24 14 V30" stroke="#2F363F" stroke-width="2.2" />
-                            <circle cx="24" cy="34" r="6" stroke="#2F363F" stroke-width="2.2" />
-                        </svg>
-                    </div>
-                    <h3>Low-stock alerts</h3>
-                    <p>
-                        Get flagged before an item runs out, instead of finding out from a
-                        customer's cancelled order.
-                    </p>
+                    <h3>Stock moves with orders</h3>
+                    <p>Each accepted order adjusts the count, so what customers see is closer to what you still have.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-vendor" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <line x1="9" y1="40" x2="39" y2="40" stroke="#2F363F" stroke-width="2.2"
-                                stroke-linecap="round" />
-                            <rect x="12" y="26" width="6" height="14" fill="#2F363F" />
-                            <rect x="22" y="18" width="6" height="22" fill="#2F363F" />
-                            <rect x="32" y="10" width="6" height="30" fill="#2F363F" />
-                        </svg>
-                    </div>
-                    <h3>Sales at a glance</h3>
-                    <p>
-                        See what's moving and what's sitting, without pulling a report
-                        together by hand.
-                    </p>
+                    <h3>Every order in one history</h3>
+                    <p>Orders and their status — accepted, rejected, ready, completed — stay in one place for you and the customer.</p>
                 </div>
                 <div class="card">
-                    <div class="icon icon-vendor" aria-hidden="true">
-                        <svg viewBox="0 0 48 48" fill="none">
-                            <rect x="6" y="10" width="36" height="26" rx="3" stroke="#2F363F" stroke-width="2.2" />
-                            <line x1="6" y1="18" x2="42" y2="18" stroke="#2F363F" stroke-width="2.2" />
-                            <circle cx="13" cy="14" r="1.6" fill="#2F363F" />
-                            <circle cx="19" cy="14" r="1.6" fill="#2F363F" />
-                        </svg>
-                    </div>
-                    <h3>One dashboard, every order</h3>
-                    <p>
-                        All incoming orders land in a single place, already checked
-                        against what's actually in stock.
-                    </p>
+                    <h3>Accept or reject, always</h3>
+                    <p>No order is committed on your behalf. You decide on each one, based on what is actually on the shelf.</p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- ===== COMPARISON TABLE ===== -->
-    <section class="compare">
+
+    <!-- ===== WHAT CUSTOMERS SEE ===== -->
+    <section class="benefits benefits-alt">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow eyebrow-customer">What your customers see</span>
+                <h2>A link, a list, and a message back</h2>
+                <p class="section-sub">
+                    Your customers never install anything. They scan, order, and hear
+                    back from you on WhatsApp.
+                </p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Scan, don't download</h3>
+                    <p>The QR opens your catalogue in whatever browser is already on the phone.</p>
+                </div>
+                <div class="card">
+                    <h3>See what you have</h3>
+                    <p>The list reflects the stock counts you keep, so there are fewer wasted trips.</p>
+                </div>
+                <div class="card">
+                    <h3>Updates on WhatsApp</h3>
+                    <p>Accepted, rejected, ready, completed — the status arrives as a message.</p>
+                </div>
+                <div class="card">
+                    <h3>Pay you directly</h3>
+                    <p>Cash or UPI, at pickup, straight to you. GrooVia never touches the money.</p>
+                </div>
+            </div>
+            <div class="callout">
+                <p>
+                    <strong>To be plain about what GrooVia is not:</strong> it is not a
+                    delivery service, not a marketplace, and not a payment processor.
+                    There are no riders — customers collect from your shop. Your shop
+                    stays your own independent business, and payment happens between
+                    you and your customer, outside GrooVia.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SIGNUP ===== -->
+    <section class="signup" id="signup">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow eyebrow-vendor">Get started</span>
+                <h2>Put your shop on GrooVia</h2>
+                <p class="section-sub">
+                    Tell us about your shop and we will get in touch on WhatsApp to set
+                    up your catalogue and QR code.
+                </p>
+            </div>
+            <form class="legal-form" id="signup-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="a51aa8ac-510b-4eca-992f-e0e2835f7292">
+                <input type="hidden" name="subject" value="New shop signup — GrooVia">
+                <input type="hidden" name="from_name" value="GrooVia shop signup form">
+                <input type="hidden" name="redirect" value="https://groovia.co.in/signup-received.html">
+
+                <div class="field">
+                    <label for="shop_name">Shop name</label>
+                    <input type="text" id="shop_name" name="shop_name" autocomplete="organization" required>
+                </div>
+
+                <div class="field">
+                    <label for="owner_name">Your name</label>
+                    <input type="text" id="owner_name" name="owner_name" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="whatsapp">WhatsApp number</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required>
+                    <p class="hint">We will message you here to set things up.</p>
+                </div>
+
+                <div class="field">
+                    <label for="area">Area and city</label>
+                    <input type="text" id="area" name="area" autocomplete="address-level2" required>
+                </div>
+
+                <div class="field">
+                    <label for="about">What does your shop sell? <span class="optional">(optional)</span></label>
+                    <textarea id="about" name="about" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Request setup</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq">
         <div class="wrap">
             <div class="section-head section-head-center">
-                <h2>What each side gets</h2>
-                <p class="section-sub">
-                    Same platform, built with both sides in mind.
-                </p>
+                <h2>Questions shopkeepers ask</h2>
             </div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">&nbsp;</th>
-                            <th scope="col">
-                                <span class="eyebrow eyebrow-customer">Customers</span>
-                            </th>
-                            <th scope="col">
-                                <span class="eyebrow eyebrow-vendor">Vendors</span>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Getting started</th>
-                            <td>Open a link — no app to download</td>
-                            <td>Set up a stock list once, right from the browser</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">What updates live</th>
-                            <td>Order status, from placed to ready</td>
-                            <td>Stock counts, with every order</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">What it replaces</th>
-                            <td>Calling in orders or downloading yet another app</td>
-                            <td>Manual stock counts and paper ledgers</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Where it works</th>
-                            <td>Any device with a browser</td>
-                            <td>Any device with a browser</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Do I need to install an app?</h3>
+                    <p>No. Orders reach you on WhatsApp, and you manage your catalogue from a browser.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do my customers need an app?</h3>
+                    <p>No. They scan your QR code and browse in the browser already on their phone.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Does GrooVia deliver?</h3>
+                    <p>No. There are no riders and no delivery guarantee. Customers collect their order from your shop.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Who handles the payment?</h3>
+                    <p>You do. Cash or UPI, directly between you and your customer at pickup. GrooVia does not collect, hold or process payment.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What if an item is out of stock?</h3>
+                    <p>You accept or reject every order yourself. Stock counts are yours to keep accurate, and accepted orders draw them down.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What does it cost?</h3>
+                    <p>Shops start on a pilot period. Subscription fees, billing and cancellation are confirmed with you before any charge begins — see the <a href="terms-and-condition.html">Terms</a>.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What happens to my data?</h3>
+                    <p>Order and account data is stored on secured cloud infrastructure, and is never sold. Our <a href="privacy-policy.html">Privacy Policy</a> sets out what is collected and your rights under the DPDP Act.</p>
+                </div>
             </div>
         </div>
     </section>
-    <!-- ===== FOOTER ===== -->
+    </main>
+
+<!-- ===== FOOTER ===== -->
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <img src="assets/main-logo.png" alt="GrooVia logo" class="footer-logo" />

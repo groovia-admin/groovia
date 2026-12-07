@@ -60,7 +60,10 @@
     <form class="legal-form" id="deletion-form" action="https://api.web3forms.com/submit" method="POST"
           data-fallback-email="admin@groovia.co.in"
           data-fallback-subject="Data Deletion Request"
-          data-fallback-notice="form-fallback-notice">
+          data-fallback-notice="form-fallback-notice"
+          data-error="deletion-error">
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1"
+               autocomplete="off" aria-hidden="true">
       <input type="hidden" name="access_key" id="w3f-access-key" value="a51aa8ac-510b-4eca-992f-e0e2835f7292">
       <input type="hidden" name="subject" value="New Data Deletion Request">
       <input type="hidden" name="from_name" value="GrooVia data deletion form">
@@ -102,6 +105,8 @@
         <label for="message">Details or reason <span class="optional">(optional)</span></label>
         <textarea id="message" name="message" rows="3"></textarea>
       </div>
+
+      <p class="form-error" id="deletion-error" role="alert" hidden></p>
 
       <button type="submit" class="btn-primary">Submit request</button>
     </form>
@@ -160,7 +165,7 @@
         </div>
     </footer>
 
-<script src="assets/form-fallback.js"></script>
+<script src="assets/forms.js"></script>
 
 </body>
 

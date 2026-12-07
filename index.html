@@ -201,7 +201,10 @@
             <form class="legal-form" id="signup-form" action="https://api.web3forms.com/submit" method="POST"
                   data-fallback-email="admin@groovia.co.in"
                   data-fallback-subject="Shop signup request"
-                  data-fallback-notice="signup-fallback-notice">
+                  data-fallback-notice="signup-fallback-notice"
+                  data-error="signup-error">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1"
+                       autocomplete="off" aria-hidden="true">
                 <input type="hidden" name="access_key" value="a51aa8ac-510b-4eca-992f-e0e2835f7292">
                 <input type="hidden" name="subject" value="New shop signup — GrooVia">
                 <input type="hidden" name="from_name" value="GrooVia shop signup form">
@@ -232,6 +235,8 @@
                     <label for="about">What does your shop sell? <span class="optional">(optional)</span></label>
                     <textarea id="about" name="about" rows="3"></textarea>
                 </div>
+
+                <p class="form-error" id="signup-error" role="alert" hidden></p>
 
                 <button type="submit" class="btn-primary">Request setup</button>
             </form>
@@ -326,7 +331,7 @@
             </div>
         </div>
     </footer>
-<script src="assets/form-fallback.js"></script>
+<script src="assets/forms.js"></script>
 
 </body>
 

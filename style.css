@@ -545,3 +545,19 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   max-width: 560px;
 }
 
+
+/* Honeypot: present in the DOM for bots, out of reach of people and
+   assistive technology. Never give it a label. */
+.hp-field {
+  display: none;
+}
+
+.form-error {
+  color: #8A2F2F;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.form-error[hidden] {
+  display: none;
+}

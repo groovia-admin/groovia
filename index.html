@@ -195,7 +195,13 @@
                     up your catalogue and QR code.
                 </p>
             </div>
-            <form class="legal-form" id="signup-form" action="https://api.web3forms.com/submit" method="POST">
+            <div class="form-notice" id="signup-fallback-notice" hidden>
+                <p><strong>Note:</strong> online submission is temporarily unavailable. Submitting below will open your email app with the details filled in, addressed to admin@groovia.co.in. Your request still reaches us.</p>
+            </div>
+            <form class="legal-form" id="signup-form" action="https://api.web3forms.com/submit" method="POST"
+                  data-fallback-email="admin@groovia.co.in"
+                  data-fallback-subject="Shop signup request"
+                  data-fallback-notice="signup-fallback-notice">
                 <input type="hidden" name="access_key" value="a51aa8ac-510b-4eca-992f-e0e2835f7292">
                 <input type="hidden" name="subject" value="New shop signup — GrooVia">
                 <input type="hidden" name="from_name" value="GrooVia shop signup form">
@@ -320,6 +326,8 @@
             </div>
         </div>
     </footer>
+<script src="assets/form-fallback.js"></script>
+
 </body>
 
 </html>

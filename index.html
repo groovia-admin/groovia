@@ -470,32 +470,43 @@
 
                 <div class="field">
                     <label for="shop_name">Shop name</label>
-                    <input type="text" id="shop_name" name="shop_name" autocomplete="organization" required>
+                    <input type="text" id="shop_name" name="shop_name" autocomplete="organization" required aria-describedby="shop_name-error">
+                    <p class="field-error" id="shop_name-error" role="alert" hidden></p>
                 </div>
 
                 <div class="field">
                     <label for="owner_name">Your name</label>
-                    <input type="text" id="owner_name" name="owner_name" autocomplete="name" required>
+                    <input type="text" id="owner_name" name="owner_name" autocomplete="name" required aria-describedby="owner_name-error">
+                    <p class="field-error" id="owner_name-error" role="alert" hidden></p>
                 </div>
 
                 <div class="field">
                     <label for="whatsapp">WhatsApp number</label>
-                    <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required>
-                    <p class="hint">We will message you here to set things up.</p>
+                    <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" required aria-describedby="whatsapp-hint whatsapp-error" data-validate="phone-in" maxlength="18">
+                    <p class="hint" id="whatsapp-hint">We will message you here to set things up. A 10-digit Indian mobile, the one that has WhatsApp on it.</p>
+                    <p class="field-error" id="whatsapp-error" role="alert" hidden></p>
                 </div>
 
                 <div class="field">
                     <label for="area">Area and city</label>
-                    <input type="text" id="area" name="area" autocomplete="address-level2" required>
+                    <input type="text" id="area" name="area" autocomplete="address-level2" required aria-describedby="area-error">
+                    <p class="field-error" id="area-error" role="alert" hidden></p>
                 </div>
 
                 <div class="field">
                     <label for="about">What does your shop sell? <span class="optional">(optional)</span></label>
-                    <textarea id="about" name="about" rows="3"></textarea>
+                    <textarea id="about" name="about" rows="3" aria-describedby="about-error"></textarea>
+                    <p class="field-error" id="about-error" role="alert" hidden></p>
                 </div>
 
                 <p class="form-error" id="signup-error" role="alert" hidden></p>
 
+                <p class="form-consent">
+                    We use these details only to contact you about setting up your
+                    shop, and we do not sell them. See our
+                    <a href="privacy-policy.html">Privacy Policy</a>; you can ask us
+                    to delete them at any time.
+                </p>
                 <button type="submit" class="btn-primary">Request setup</button>
             </form>
         </div>

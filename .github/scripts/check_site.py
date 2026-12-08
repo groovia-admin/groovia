@@ -29,22 +29,30 @@ def html_files():
 
 
 # --- 1. placeholders -------------------------------------------------------
-PLACEHOLDERS = [
-    r"YOUR_[A-Z0-9_]+",
+UNFINISHED = [
     r"\bTODO\b",
     r"\bFIXME\b",
     r"\bXXX\b",
     r"lorem ipsum",
     r"example\.com",
+]
+# A placeholder VALUE shipped in markup is a dead form or a dead link. The same
+# words appear legitimately in assets/forms.js, which names the placeholder key
+# in order to detect it, so these patterns are not applied to JavaScript.
+PLACEHOLDER_VALUES = [
+    r"YOUR_[A-Z0-9_]+",
     r"\bPLACEHOLDER\b",
 ]
-SCANNED = [f for f in html_files()] + ["style.css", "assets/forms.js", "robots.txt"]
-for rel in SCANNED:
+MARKUP = html_files() + ["style.css", "robots.txt"]
+SCRIPTS = ["assets/forms.js", "assets/form-fallback.js"]
+
+for rel, patterns in [(f, UNFINISHED + PLACEHOLDER_VALUES) for f in MARKUP] + \
+                     [(f, UNFINISHED) for f in SCRIPTS]:
     path = os.path.join(ROOT, rel)
     if not os.path.exists(path):
         continue
     text = open(path, encoding="utf-8").read()
-    for pattern in PLACEHOLDERS:
+    for pattern in patterns:
         for m in re.finditer(pattern, text, re.IGNORECASE):
             line = text.count("\n", 0, m.start()) + 1
             fail(f"{rel}:{line}: placeholder left in the shipped file: {m.group(0)!r}")

@@ -48,6 +48,14 @@ Prefer the real names in new code.
 Derived from the values already in the stylesheet, not assumed. Before this
 the project had no base at all, which every consistency check flagged.
 
+**The base is not yet enforced everywhere.** The sections written before it
+existed still carry raw px values off the base (5, 6, 10, 14, 18, 22, 26, 28,
+44, 72) and sizes off the type scale (12.5, 13.5, 14.5 px), and the `.legal`
+region sizes in `rem` while the rest of the sheet uses `px`. New rules use the
+tokens; the old ones are a tracked cleanup, not a licence. `--space-16`,
+`--space-24`, `--text-base`, `--text-lg`, `--shadow-sm`, `--success-dark`,
+`--wash` and `--wa-green` are defined but not yet referenced.
+
 ## Type
 
 `--text-xs` 12 · `--text-sm` 13 · `--text-base` 15 · `--text-md` 17 ·
@@ -74,9 +82,9 @@ Android WebViews this audience uses.
 ## Rules
 
 - No colour literal outside `:root`.
-- No inline `style` attribute. There are currently **zero** across all 7 pages.
+- No inline `style` attribute. There are currently **zero** across all 9 pages.
 - Every text pairing must meet WCAG AA. The sweep in
-  `/tmp`-run Playwright covers all 7 pages; at the last run **109 pairings, 0
+  `/tmp`-run Playwright covers all 9 pages; at the last run **145 pairings, 0
   failing**.
 - Responsive and `prefers-reduced-motion` blocks go **last** in the
   stylesheet, widest breakpoint first. A base rule defined after an override

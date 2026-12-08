@@ -82,3 +82,47 @@ Android WebViews this audience uses.
   stylesheet, widest breakpoint first. A base rule defined after an override
   wins at equal specificity — that exact mistake once left the hero phone
   clipped on every mobile screen.
+
+## Product showcase, solutions, and the two new pages
+
+Added in the showcase pass. Nothing here introduces a colour, spacing or type
+value outside the tokens above.
+
+### Components
+
+| Class | What it is |
+|---|---|
+| `.showcase` | The section holding the product screenshots, on `--surface`. |
+| `.shot` | One screenshot with its caption. `figcaption` first in the markup, so the caption is read before the image. |
+| `.shot-split` | The variant for the tall phone shot: caption beside the image, collapsing to one column at 900px. |
+| `.frame` / `.frame-bar` / `.frame-dot` / `.frame-url` | Browser chrome drawn in CSS, so a screenshot reads as a screen rather than a picture dropped on the page. |
+| `.frame-phone` | The same frame at handset proportions. Its `26px`/`18px` radii are the handset's own geometry, not the UI radius. |
+| `.demo-note` | The standing disclosure under the screenshots. |
+| `.solutions` / `.solution-grid` / `.solution` | Business types: 3 columns, 2 at 900px, 1 at 640px. |
+| `.final-cta` | The closing call to action, on `--ink`. |
+| `.facts-on-ink` | `.facts` restated for the dark surface. **It must stay after `.facts li` in the file**: equal specificity, so source order decides. |
+| `.fact-list` | The row-per-claim list used on `security.html` and `pricing.html`. |
+| `.not-claimed` | The warning-toned box stating what GrooVia does *not* claim. Used once per page, at the top. |
+
+### Screenshots
+
+`assets/product/*.webp`, captured from `docs/demos/` in the private
+`groovia-bot` repository — self-contained demo builds with **invented data and
+no backend**. No production customer data is used. The demo's phone numbers are
+invented but are shaped like real Indian mobile numbers, so they are blurred in
+`orders.webp` before publishing.
+
+Each dense dashboard shot ships twice: the full screen at 1440px for desktop,
+and a readable detail at 760px served below 640px through `<picture>`. A
+1440px dashboard scaled into a 360px column is decoration, not evidence.
+
+Every image carries explicit `width`/`height` and `loading="lazy"`. Total
+weight of the eleven files: under 350 KB.
+
+### Claims discipline on `security.html` and `pricing.html`
+
+Both pages open with `.not-claimed`. `security.html` states plainly that
+GrooVia holds no certifications, and names its two open items — the rate-limit
+race under concurrency and the absent Content Security Policy — rather than
+claiming controls it does not have. `pricing.html` publishes the structure
+only; there are no numbers, because none are settled.

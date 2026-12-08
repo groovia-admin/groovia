@@ -81,8 +81,8 @@
             </div>
 
             <!-- Illustration of the shopkeeper's side. Not a transcript. -->
-            <div class="hero-phone">
-                <div class="phone">
+            <figure class="hero-phone">
+                <div class="phone" role="group" aria-describedby="phone-caption">
                     <div class="phone-screen">
                         <div class="phone-bar">
                             <span class="phone-bar-avatar" aria-hidden="true">G</span>
@@ -118,8 +118,8 @@
                         </div>
                     </div>
                 </div>
-                <p class="phone-caption">An example of what you would see. Not a real customer's order.</p>
-            </div>
+                <figcaption class="phone-caption" id="phone-caption">An example of what you would see. Not a real customer's order.</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -134,7 +134,7 @@
                     way you already do.
                 </p>
             </div>
-            <ol class="steps">
+            <ol class="steps" role="list">
                 <li>
                     <span class="step-num" aria-hidden="true">1</span>
                     <h3>We set up your catalogue</h3>
@@ -159,11 +159,10 @@
 
             <div class="tent">
                 <div class="tent-card">
-                    <h3>Order from this shop</h3>
+                    <p class="tent-title">Order from this shop</p>
                     <p>Scan with your phone camera</p>
                     <svg width="112" height="112" viewBox="0 0 29 29" role="img" aria-label="Illustration of a QR code">
-                        <rect width="29" height="29" fill="#FFFFFF"/>
-                        <g fill="#2F363F">
+                        <g>
                             <path d="M0 0h7v7H0zM1 1v5h5V1z"/><rect x="2" y="2" width="3" height="3"/>
                             <path d="M22 0h7v7h-7zM23 1v5h5V1z"/><rect x="24" y="2" width="3" height="3"/>
                             <path d="M0 22h7v7H0zM1 23v5h5v-5z"/><rect x="2" y="24" width="3" height="3"/>

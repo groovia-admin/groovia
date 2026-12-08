@@ -99,12 +99,10 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 .hero-lines {
   position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
 }
 .hero-inner {
   position: relative;
-  max-width: 760px;
 }
 .hero h1 {
   font-size: clamp(34px, 5vw, 50px);
@@ -202,6 +200,18 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 @media (max-width: 900px) {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .hero .hero-lines {
+    display: none;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-phone {
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
   }
 }
 
@@ -498,7 +508,6 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Sora', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  margin-bottom: 18px;
 }
 
 /* ===== Plain-language callout ===== */
@@ -592,7 +601,6 @@ h1 .gu {
 /* The decorative lines were drawn for a full-width text hero. With the phone
    beside the text they run straight through it, so keep them behind the text
    column and drop them entirely on small screens. */
-.hero-grid ~ .hero-lines,
 .hero .hero-lines {
   width: 62%;
 }
@@ -604,10 +612,6 @@ h1 .gu {
   grid-template-columns: 1fr 320px;
   gap: 48px;
   align-items: center;
-}
-
-.hero-grid .hero-inner {
-  max-width: none;
 }
 
 /* ===== Facts strip ===== */
@@ -640,12 +644,14 @@ h1 .gu {
 }
 
 /* ===== Phone frame and the example conversation ===== */
+/* 26px and 18px are the handset's own geometry, not the UI radius --radius
+   carries, so they are deliberately not tokens. */
 .phone {
   border: 1px solid var(--border);
   border-radius: 26px;
   background: var(--bg);
   padding: 10px;
-  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.10);
+  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.10); /* --ink at 10% */
 }
 
 .phone-screen {
@@ -682,13 +688,13 @@ h1 .gu {
   font-family: 'Sora', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--bg);
 }
 
 .phone-bar-status {
   margin: 0;
   font-size: 12px;
-  color: #CFE6E4;
+  color: var(--teal-tint);
 }
 
 .chat {
@@ -700,7 +706,7 @@ h1 .gu {
 
 .bubble {
   max-width: 85%;
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 10px 12px;
   font-size: 13px;
   line-height: 1.5;
@@ -712,7 +718,7 @@ h1 .gu {
 .bubble-out {
   align-self: flex-end;
   background: var(--teal-tint);
-  border-color: #CBE3E0;
+  border-color: var(--border);
 }
 
 .bubble p {
@@ -768,7 +774,7 @@ h1 .gu {
 
 .bubble-time {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
   margin-top: 6px;
 }
@@ -815,9 +821,6 @@ h1 .gu {
   position: absolute;
   left: 0;
   top: 0;
-  margin-bottom: 0;
-  width: 32px;
-  height: 32px;
 }
 
 .steps h3 {
@@ -844,12 +847,17 @@ h1 .gu {
   padding: 22px 24px;
   text-align: center;
   max-width: 260px;
-  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.08);
+  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.08); /* --ink at 8% */
 }
 
-.tent-card h3 {
+/* This card depicts a printed sign, so its text runs its own scale rather
+   than the page's card scale, and its title is not a document heading. */
+.tent-card .tent-title {
+  font-family: 'Sora', sans-serif;
   font-size: 15px;
-  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
 }
 
 .tent-card p {
@@ -860,6 +868,7 @@ h1 .gu {
 .tent-card svg {
   display: block;
   margin: 0 auto 12px;
+  fill: var(--ink);
 }
 
 .tent-card .tent-foot {
@@ -867,18 +876,13 @@ h1 .gu {
   margin-bottom: 0;
 }
 
-/* ===== Responsive additions ===== */
-@media (max-width: 900px) {
-  .hero .hero-lines {
-    display: none;
-  }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .hero-phone {
-    max-width: 320px;
-    margin: 0 auto;
-    width: 100%;
-  }
+
+/* ===== Links inside body copy ===== */
+/* Without this they render in the user-agent blue, the one colour on the page
+   that is in no theme. --teal-dark, not --teal: --teal on white is 4.02:1. */
+.faq-item a,
+.callout a,
+.section-sub a {
+  color: var(--teal-dark);
+  text-decoration: underline;
 }

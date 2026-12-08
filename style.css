@@ -1,14 +1,111 @@
-/* ===== Tokens ===== */
+/* ===== Design tokens =====
+   The palette is the GrooVia APPLICATION's own, from
+   dashboard/src/app/globals.css, so the marketing site and the product a
+   shopkeeper signs into are one brand rather than two.
+
+   It also fixes an accessibility failure. The site's previous brand teal
+   var(--brand) measures 4.02:1 on white — under the 4.5:1 WCAG AA floor — and
+   was used for link and nav text sitewide. The application's #00685F is
+   6.68:1 on the same background.
+
+   The legacy token names are kept as aliases so every existing rule
+   re-skins at once instead of being rewritten. */
 :root {
-  --teal: #2A8C8C;
-  --teal-dark: #1F6E6E;
-  --teal-tint: #EAF4F3;
-  --ink: #2F363F;
-  --ink-soft: #5B646C;
-  --bg: #FFFFFF;
-  --bg-alt: #F6F9F9;
-  --border: #E1E8E8;
+  color-scheme: light;
+
+  /* Brand — from the application */
+  --brand: #00685F;
+  --brand-dark: #005049;
+  --brand-light: #89F5E7;
+
+  /* Ink */
+  --ink: #0B1C30;
+  --ink-muted: #3D4947;
+  --ink-faint: #5F6C69;
+
+  /* Surfaces */
+  --surface-card: #FFFFFF;
+  --surface: #F6FAF9;
+  --surface-hover: #EAF3F1;
+  --surface-border: #BCC9C6;
+
+  /* State — from the application */
+  --success: #22C55E;
+  --success-dark: #16A34A;
+  --warning: #D97706;
+  --warning-light: #FEF3C7;
+  --warning-dark: #B45309;
+  --error: #BA1A1A;
+
+  /* WhatsApp's own green. Only for affordances that specifically mean
+     "this is your WhatsApp connection" — never for decoration. */
+  --wa-green: #1FAF5B;
+
+  /* Legacy aliases, so existing rules need no edit */
+  --teal: var(--brand);
+  --teal-dark: var(--brand-dark);
+  --teal-tint: var(--surface-hover);
+  --ink-soft: var(--ink-muted);
+  --bg: var(--surface-card);
+  --bg-alt: var(--surface);
+  /* Deliberately lighter than the application's --surface-border #BCC9C6:
+     this page is mostly bordered cards, and at that weight the grid reads
+     as a wireframe. Controls below use the heavier one, where edge
+     definition is what the user needs. */
+  --border: #DCE6E3;
+
+  /* Spacing — 4px base. Every value below is in use somewhere;
+     the scale was derived from the stylesheet, not assumed. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Type — a marketing scale. The application's own scale tops out at
+     28px because it is a dense dashboard; a landing page needs display
+     sizes above that, so this extends rather than copies it. */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: clamp(26px, 3.5vw, 32px);
+  --text-2xl: clamp(34px, 5vw, 50px);
+
+  /* Radius */
+  --radius-sm: 8px;
   --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 100px;
+
+  /* Elevation — --ink at low alpha. CSS cannot take a var() hex and add
+     an alpha channel without color-mix(), which is unsafe on the older
+     Android WebViews this audience uses, so the channels are written out. */
+  --shadow-sm: 0 1px 2px rgba(11, 28, 48, 0.04), 0 1px 3px rgba(11, 28, 48, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 28, 48, 0.06), 0 2px 4px rgba(11, 28, 48, 0.04);
+  --shadow-lg: 0 12px 32px rgba(11, 28, 48, 0.10);
+
+  /* A single restrained gradient, used for large surfaces only */
+  --wash: linear-gradient(180deg, var(--surface-card) 0%, var(--surface) 100%);
+
+  /* Text on the --ink footer */
+  --on-ink: #FFFFFF;
+  --on-ink-muted: #C8D2D0;
+  --on-ink-faint: #AFBCB9;
+  --on-ink-link: #7FE3D3;
+
+  /* Darker than --brand-dark, because --brand-dark is the resting state */
+  --brand-hover: #003B35;
+
   --max-width: 1100px;
 }
 
@@ -57,7 +154,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 .eyebrow-vendor {
   color: var(--ink);
-  background: #ECECE9;
+  background: var(--surface-hover);
 }
 
 /* ===== Header ===== */
@@ -191,48 +288,12 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .footer-copy {
-  color: #AEB5BA;
+  color: var(--on-ink-faint);
   font-size: 12.5px;
   margin: 0;
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 900px) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .hero .hero-lines {
-    display: none;
-  }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .hero-phone {
-    max-width: 320px;
-    margin: 0 auto;
-    width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
-  .wrap { padding: 0 20px; }
-  .hero { padding: 64px 0 48px; }
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-  .benefits { padding: 56px 0; }
-  .faq { padding: 56px 0 64px; }
-  .site-nav {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .signup { padding: 56px 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
 
 /* ===== Legal pages (Terms & Privacy) ===== */
 /* Typography for long-form legal text (Terms, Privacy) and the data deletion page. */
@@ -250,7 +311,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #2A8C8C;
+  color: var(--brand);
   text-decoration: none;
   margin-bottom: 32px;
 }
@@ -263,14 +324,14 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Sora', sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
-  color: #2F363F;
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
 .legal-updated {
   font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--ink-faint);
   margin-bottom: 32px;
 }
 
@@ -278,7 +339,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Sora', sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
-  color: #2F363F;
+  color: var(--ink);
   margin-top: 40px;
   margin-bottom: 12px;
 }
@@ -288,7 +349,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
   line-height: 1.7;
-  color: #374151;
+  color: var(--ink-muted);
 }
 
 .legal p {
@@ -305,18 +366,18 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .legal a {
-  color: #2A8C8C;
+  color: var(--brand);
   text-decoration: underline;
 }
 
 .legal strong {
-  color: #2F363F;
+  color: var(--ink);
 }
 
 .footer-meta {
   font-family: 'Inter', sans-serif;
   font-size: 0.8rem;
-  color: #C7CDD1;
+  color: var(--on-ink-muted);
   margin-top: 4px;
 }
 
@@ -352,7 +413,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   color: var(--ink);
   background: var(--bg);
   padding: 12px;
-  border: 1px solid #CBD5D5;
+  border: 1px solid var(--surface-border);
   border-radius: 8px;
 }
 
@@ -386,7 +447,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Sora', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--surface-card);
   background: var(--teal-dark);
   border: 1px solid var(--teal-dark);
   border-radius: 8px;
@@ -396,21 +457,21 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .btn-primary:hover {
-  background: #185858;
-  border-color: #185858;
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 
 .form-notice {
-  border: 1px solid #E8D9A8;
-  background: #FDF8E7;
-  border-radius: 8px;
+  border: 1px solid var(--warning);
+  background: var(--warning-light);
+  border-radius: var(--radius-sm);
   padding: 14px 16px;
   margin: 0 0 20px;
 }
 
 .form-notice p {
-  color: #6B5A1E;
-  font-size: 14px;
+  color: var(--warning-dark);
+  font-size: var(--text-sm);
   margin: 0;
 }
 
@@ -441,7 +502,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .site-nav .nav-cta {
-  color: #FFFFFF;
+  color: var(--surface-card);
   background: var(--teal-dark);
   border-radius: 8px;
   padding: 10px 16px;
@@ -452,7 +513,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .site-nav .nav-cta:hover {
-  background: #185858;
+  background: var(--brand-hover);
   text-decoration: none;
 }
 
@@ -475,7 +536,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   font-family: 'Sora', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--surface-card);
   background: var(--teal-dark);
   border-radius: 8px;
   padding: 14px 24px;
@@ -486,7 +547,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .hero-cta:hover {
-  background: #185858;
+  background: var(--brand-hover);
 }
 
 .hero-aside {
@@ -554,7 +615,6 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   max-width: 560px;
 }
 
-
 /* Honeypot: present in the DOM for bots, out of reach of people and
    assistive technology. Never give it a label. */
 .hp-field {
@@ -562,9 +622,9 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 }
 
 .form-error {
-  color: #8A2F2F;
-  font-size: 14px;
-  margin: 0 0 16px;
+  color: var(--error);
+  font-size: var(--text-sm);
+  margin: 0 0 var(--space-4);
 }
 
 .form-error[hidden] {
@@ -609,7 +669,7 @@ h1 .gu {
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 360px;
   gap: 48px;
   align-items: center;
 }
@@ -705,7 +765,7 @@ h1 .gu {
 }
 
 .bubble {
-  max-width: 85%;
+  max-width: 92%;
   border-radius: var(--radius);
   padding: 10px 12px;
   font-size: 13px;
@@ -876,7 +936,6 @@ h1 .gu {
   margin-bottom: 0;
 }
 
-
 /* ===== Links inside body copy ===== */
 /* Without this they render in the user-agent blue, the one colour on the page
    that is in no theme. --teal-dark, not --teal: --teal on white is 4.02:1. */
@@ -885,4 +944,75 @@ h1 .gu {
 .section-sub a {
   color: var(--teal-dark);
   text-decoration: underline;
+}
+
+/* ===== Footer link strip =====
+   Was six inline-styled copies, one per page. */
+.footer-links {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.footer-links a {
+  color: var(--on-ink-link);
+  text-decoration: none;
+  margin: 0 var(--space-3);
+  font-size: var(--text-sm);
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--on-ink-link);
+  outline-offset: 2px;
+}
+
+.footer-links .sep {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero .hero-lines {
+    display: none;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-phone {
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 64px 0 48px; }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .benefits { padding: 56px 0; }
+  .faq { padding: 56px 0 64px; }
+  .site-nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .signup { padding: 56px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

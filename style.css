@@ -561,3 +561,324 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 .form-error[hidden] {
   display: none;
 }
+
+/* ===== Gujarati line ===== */
+/* No webfont: Android and most Indian desktops ship a Gujarati face, so this
+   renders natively at zero added bytes. */
+.gu {
+  display: block;
+  font-family: 'Noto Sans Gujarati', 'Shruti', 'Gujarati Sangam MN', sans-serif;
+  font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+h1 .gu {
+  font-size: 0.5em;
+  margin-top: 14px;
+}
+
+.section-head .gu {
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.eyebrow .gu {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* The decorative lines were drawn for a full-width text hero. With the phone
+   beside the text they run straight through it, so keep them behind the text
+   column and drop them entirely on small screens. */
+.hero-grid ~ .hero-lines,
+.hero .hero-lines {
+  width: 62%;
+}
+
+/* ===== Hero: text beside the phone ===== */
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-grid .hero-inner {
+  max-width: none;
+}
+
+/* ===== Facts strip ===== */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.facts li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--teal);
+  flex: none;
+}
+
+/* ===== Phone frame and the example conversation ===== */
+.phone {
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--bg);
+  padding: 10px;
+  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.10);
+}
+
+.phone-screen {
+  background: var(--bg-alt);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.phone-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal-dark);
+  padding: 12px 14px;
+}
+
+.phone-bar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 100px;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.phone-bar-name {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.phone-bar-status {
+  margin: 0;
+  font-size: 12px;
+  color: #CFE6E4;
+}
+
+.chat {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.bubble-out {
+  align-self: flex-end;
+  background: var(--teal-tint);
+  border-color: #CBE3E0;
+}
+
+.bubble p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.bubble .bubble-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.bubble-items {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.bubble-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 2px 0;
+}
+
+.bubble-total {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  font-weight: 600;
+}
+
+.bubble-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.bubble-actions span {
+  flex: 1;
+  text-align: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  padding: 6px 0;
+}
+
+.bubble-time {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.phone-caption {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+/* ===== Steps as a connected run, not four identical cards ===== */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 680px;
+}
+
+.steps li {
+  position: relative;
+  padding: 0 0 32px 56px;
+}
+
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li:last-child::before {
+  display: none;
+}
+
+.steps .step-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin-bottom: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.steps h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.steps p {
+  font-size: 14.5px;
+  margin-bottom: 0;
+}
+
+/* ===== The QR card that sits on the counter ===== */
+.tent {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.tent-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 22px 24px;
+  text-align: center;
+  max-width: 260px;
+  box-shadow: 0 12px 32px rgba(47, 54, 63, 0.08);
+}
+
+.tent-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.tent-card p {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.tent-card svg {
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.tent-card .tent-foot {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+/* ===== Responsive additions ===== */
+@media (max-width: 900px) {
+  .hero .hero-lines {
+    display: none;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-phone {
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

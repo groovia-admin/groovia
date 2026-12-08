@@ -61,16 +61,64 @@
             <path d="M 1000 40 C 880 220, 820 340, 600 500" fill="none" stroke="#2A8C8C" stroke-width="2"
                 opacity="0.14" />
         </svg>
-        <div class="wrap hero-inner">
-            <h1>Take orders on WhatsApp.<br />Know what's in stock.</h1>
-            <p class="hero-sub">
-                GrooVia gives your shop a QR code. Customers scan it, browse your
-                catalogue and place an order — and the order reaches you on
-                WhatsApp, the app you already use all day.
-            </p>
-            <div class="hero-actions">
-                <a href="#signup" class="hero-cta">Get your shop set up</a>
-                <p class="hero-aside">No app to install — for you or your customers.</p>
+        <div class="wrap hero-grid">
+            <div class="hero-inner">
+                <h1>Take orders on WhatsApp.<br />Know what's in stock.<span class="gu" lang="gu">વૉટ્સએપ પર ઓર્ડર લો. સ્ટોકની ખબર રાખો.</span></h1>
+                <p class="hero-sub">
+                    GrooVia gives your shop a QR code. Customers scan it, browse your
+                    catalogue and place an order — and the order reaches you on
+                    WhatsApp, the app you already use all day.
+                </p>
+                <div class="hero-actions">
+                    <a href="#signup" class="hero-cta">Get your shop set up</a>
+                    <p class="hero-aside">No app to install — for you or your customers.</p>
+                </div>
+                <ul class="facts">
+                    <li>Nothing to install</li>
+                    <li>You accept every order</li>
+                    <li>Customers pay you directly</li>
+                </ul>
+            </div>
+
+            <!-- Illustration of the shopkeeper's side. Not a transcript. -->
+            <div class="hero-phone">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-bar">
+                            <span class="phone-bar-avatar" aria-hidden="true">G</span>
+                            <div>
+                                <p class="phone-bar-name">GrooVia</p>
+                                <p class="phone-bar-status">on WhatsApp</p>
+                            </div>
+                        </div>
+                        <div class="chat">
+                            <div class="bubble">
+                                <p class="bubble-title">New order &middot; Ramesh P.</p>
+                                <ul class="bubble-items">
+                                    <li><span>Toor dal 1 kg</span><span>&#8377;180</span></li>
+                                    <li><span>Amul butter 500 g &times; 2</span><span>&#8377;290</span></li>
+                                    <li><span>Sugar 5 kg</span><span>&#8377;225</span></li>
+                                    <li class="bubble-total"><span>Total</span><span>&#8377;695</span></li>
+                                </ul>
+                                <p>Pickup 6:30 pm &middot; pays at the counter</p>
+                                <div class="bubble-actions" aria-hidden="true">
+                                    <span>Accept</span>
+                                    <span>Reject</span>
+                                </div>
+                                <span class="bubble-time">5:58 pm</span>
+                            </div>
+                            <div class="bubble bubble-out">
+                                <p>Accept</p>
+                                <span class="bubble-time">5:59 pm</span>
+                            </div>
+                            <div class="bubble">
+                                <p>Done. Stock updated and Ramesh knows it is ready for 6:30 pm.</p>
+                                <span class="bubble-time">5:59 pm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-caption">An example of what you would see. Not a real customer's order.</p>
             </div>
         </div>
     </section>
@@ -79,33 +127,83 @@
     <section class="benefits benefits-alt" id="how-it-works">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-vendor">For shopkeepers</span>
+                <span class="eyebrow eyebrow-vendor">For shopkeepers <span class="gu" lang="gu">&middot; દુકાનદારો માટે</span></span>
                 <h2>From counter to WhatsApp in four steps</h2>
                 <p class="section-sub">
                     Setting up is a conversation, not a project. You keep working the
                     way you already do.
                 </p>
             </div>
-            <div class="card-grid">
-                <div class="card">
+            <ol class="steps">
+                <li>
                     <span class="step-num" aria-hidden="true">1</span>
                     <h3>We set up your catalogue</h3>
                     <p>Your items, your prices, your stock counts. You can change any of it later.</p>
-                </div>
-                <div class="card">
+                </li>
+                <li>
                     <span class="step-num" aria-hidden="true">2</span>
                     <h3>You get a QR code</h3>
                     <p>Put it on the counter or the shutter. That is the whole shopfront.</p>
-                </div>
-                <div class="card">
+                </li>
+                <li>
                     <span class="step-num" aria-hidden="true">3</span>
                     <h3>Customers scan and order</h3>
                     <p>They browse your catalogue in the browser and send an order. Nothing to download.</p>
-                </div>
-                <div class="card">
+                </li>
+                <li>
                     <span class="step-num" aria-hidden="true">4</span>
                     <h3>You accept on WhatsApp</h3>
                     <p>Accept or reject each order. Accepted orders draw down your stock counts.</p>
+                </li>
+            </ol>
+
+            <div class="tent">
+                <div class="tent-card">
+                    <h3>Order from this shop</h3>
+                    <p>Scan with your phone camera</p>
+                    <svg width="112" height="112" viewBox="0 0 29 29" role="img" aria-label="Illustration of a QR code">
+                        <rect width="29" height="29" fill="#FFFFFF"/>
+                        <g fill="#2F363F">
+                            <path d="M0 0h7v7H0zM1 1v5h5V1z"/><rect x="2" y="2" width="3" height="3"/>
+                            <path d="M22 0h7v7h-7zM23 1v5h5V1z"/><rect x="24" y="2" width="3" height="3"/>
+                            <path d="M0 22h7v7H0zM1 23v5h5v-5z"/><rect x="2" y="24" width="3" height="3"/>
+                            <rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="2" height="1"/>
+                            <rect x="9" y="3" width="2" height="1"/><rect x="12" y="3" width="1" height="2"/>
+                            <rect x="10" y="5" width="1" height="2"/><rect x="13" y="6" width="1" height="1"/>
+                            <rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="3" height="1"/>
+                            <rect x="15" y="8" width="1" height="2"/><rect x="17" y="8" width="2" height="1"/>
+                            <rect x="20" y="9" width="1" height="1"/><rect x="22" y="9" width="2" height="1"/>
+                            <rect x="25" y="8" width="1" height="2"/><rect x="27" y="9" width="1" height="1"/>
+                            <rect x="1" y="9" width="2" height="1"/><rect x="4" y="9" width="1" height="2"/>
+                            <rect x="0" y="11" width="1" height="1"/><rect x="2" y="11" width="3" height="1"/>
+                            <rect x="6" y="10" width="1" height="2"/><rect x="1" y="13" width="1" height="2"/>
+                            <rect x="3" y="13" width="2" height="1"/><rect x="5" y="14" width="2" height="1"/>
+                            <rect x="0" y="16" width="2" height="1"/><rect x="3" y="16" width="1" height="2"/>
+                            <rect x="5" y="17" width="1" height="1"/><rect x="1" y="19" width="3" height="1"/>
+                            <rect x="8" y="11" width="2" height="1"/><rect x="11" y="10" width="1" height="3"/>
+                            <rect x="13" y="11" width="2" height="1"/><rect x="16" y="11" width="1" height="2"/>
+                            <rect x="18" y="12" width="2" height="1"/><rect x="21" y="11" width="1" height="2"/>
+                            <rect x="23" y="12" width="1" height="1"/><rect x="25" y="11" width="2" height="1"/>
+                            <rect x="9" y="14" width="1" height="2"/><rect x="12" y="14" width="2" height="1"/>
+                            <rect x="15" y="15" width="2" height="1"/><rect x="18" y="14" width="1" height="2"/>
+                            <rect x="20" y="15" width="2" height="1"/><rect x="24" y="14" width="1" height="2"/>
+                            <rect x="26" y="15" width="2" height="1"/><rect x="8" y="17" width="2" height="1"/>
+                            <rect x="11" y="17" width="1" height="2"/><rect x="14" y="17" width="2" height="1"/>
+                            <rect x="17" y="18" width="1" height="1"/><rect x="19" y="17" width="2" height="1"/>
+                            <rect x="22" y="18" width="2" height="1"/><rect x="25" y="17" width="1" height="2"/>
+                            <rect x="27" y="18" width="1" height="1"/><rect x="9" y="20" width="2" height="1"/>
+                            <rect x="12" y="20" width="1" height="2"/><rect x="15" y="20" width="2" height="1"/>
+                            <rect x="18" y="21" width="2" height="1"/><rect x="21" y="20" width="1" height="2"/>
+                            <rect x="24" y="21" width="2" height="1"/><rect x="8" y="23" width="1" height="2"/>
+                            <rect x="10" y="23" width="2" height="1"/><rect x="13" y="23" width="1" height="2"/>
+                            <rect x="16" y="24" width="2" height="1"/><rect x="19" y="23" width="1" height="2"/>
+                            <rect x="22" y="23" width="1" height="1"/><rect x="25" y="24" width="2" height="1"/>
+                            <rect x="9" y="26" width="3" height="1"/><rect x="14" y="26" width="1" height="2"/>
+                            <rect x="17" y="27" width="2" height="1"/><rect x="21" y="26" width="2" height="1"/>
+                            <rect x="24" y="27" width="1" height="1"/><rect x="26" y="26" width="2" height="1"/>
+                        </g>
+                    </svg>
+                    <p class="tent-foot">No app needed &middot; <span class="gu" lang="gu">એપની જરૂર નથી</span></p>
                 </div>
             </div>
         </div>
@@ -115,7 +213,7 @@
     <section class="benefits">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-vendor">What you get</span>
+                <span class="eyebrow eyebrow-vendor">What you get <span class="gu" lang="gu">&middot; તમને શું મળે છે</span></span>
                 <h2>Your catalogue, your prices, your call</h2>
                 <p class="section-sub">
                     GrooVia carries the order between you and your customer. Every
@@ -147,7 +245,7 @@
     <section class="benefits benefits-alt">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-customer">What your customers see</span>
+                <span class="eyebrow eyebrow-customer">What your customers see <span class="gu" lang="gu">&middot; તમારા ગ્રાહકો શું જુએ છે</span></span>
                 <h2>A link, a list, and a message back</h2>
                 <p class="section-sub">
                     Your customers never install anything. They scan, order, and hear
@@ -188,7 +286,7 @@
     <section class="signup" id="signup">
         <div class="wrap">
             <div class="section-head">
-                <span class="eyebrow eyebrow-vendor">Get started</span>
+                <span class="eyebrow eyebrow-vendor">Get started <span class="gu" lang="gu">&middot; શરૂ કરો</span></span>
                 <h2>Put your shop on GrooVia</h2>
                 <p class="section-sub">
                     Tell us about your shop and we will get in touch on WhatsApp to set
@@ -247,7 +345,7 @@
     <section class="faq">
         <div class="wrap">
             <div class="section-head section-head-center">
-                <h2>Questions shopkeepers ask</h2>
+                <h2>Questions shopkeepers ask<span class="gu" lang="gu">દુકાનદારોના સવાલો</span></h2>
             </div>
             <div class="faq-list">
                 <div class="faq-item">

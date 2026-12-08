@@ -108,10 +108,39 @@
   /* Darker than --brand-dark, because --brand-dark is the resting state */
   --brand-hover: #003B35;
 
-  --max-width: 1100px;
+  --max-width: 1280px;
 }
 
 * { box-sizing: border-box; }
+
+/* ===== Movement between and within pages ===== */
+
+/* Jumping to a section should read as travel, not teleportation. The
+   reduced-motion block at the end of this file turns it off for anyone who
+   has asked their system for less movement. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* The header is sticky, so an anchor landing at the very top of the viewport
+   lands underneath it. Reserve its height plus a little air. */
+:target,
+section[id],
+.section-head {
+  scroll-margin-top: 96px;
+}
+
+/* A cross-page move is a full document load on a static site, which shows as
+   a white flash. Browsers that support cross-document view transitions cross
+   fade instead; the rest are unaffected. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
 
 html { scroll-behavior: smooth; }
 
@@ -225,11 +254,11 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   max-width: 620px;
   margin-bottom: 48px;
 }
+/* Kept as a hook for the few places a centred heading is right (the final
+   call to action). Everywhere else the heading is left-aligned with the
+   content under it, which is what stops the page reading as a template. */
 .section-head-center {
-  max-width: 620px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
+  max-width: 680px;
 }
 .section-head h2 {
   font-size: var(--text-xl);
@@ -308,8 +337,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 
 .shot figcaption {
   max-width: 680px;
-  margin: 0 auto var(--space-5);
-  text-align: center;
+  margin: 0 0 var(--space-5);
 }
 
 .shot figcaption h3 {
@@ -346,8 +374,8 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 /* A browser chrome, so a screenshot reads as a screen and not as a picture
    dropped on the page. */
 .frame {
-  max-width: 860px;
-  margin: 0 auto;
+  max-width: 1080px;
+  margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface-card);
@@ -397,7 +425,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 
 .demo-note {
   max-width: 680px;
-  margin: var(--space-10) auto 0;
+  margin: var(--space-10) 0 0;
   text-align: center;
   font-size: var(--text-sm);
   color: var(--ink-faint);
@@ -513,6 +541,29 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 
 .not-claimed strong {
   color: var(--warning-dark);
+}
+
+
+/* Where you are now, and a target big enough for a thumb. */
+.site-nav a {
+  position: relative;
+  transition: color 140ms ease;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
 }
 
 /* ===== Legal pages (Terms & Privacy) ===== */
@@ -731,6 +782,9 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   display: flex;
   align-items: center;
   gap: 20px;
+  /* The links sit with the CTA at the right end of the bar; the logo keeps
+     the left. On a phone this is undone and they take a row of their own. */
+  margin-left: auto;
 }
 
 .site-nav a {
@@ -748,7 +802,7 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   text-decoration: underline;
 }
 
-.site-nav .nav-cta {
+.nav-cta {
   color: var(--surface-card);
   background: var(--teal-dark);
   border-radius: 8px;
@@ -759,12 +813,13 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
   align-items: center;
 }
 
-.site-nav .nav-cta:hover {
+.nav-cta:hover {
   background: var(--brand-hover);
   text-decoration: none;
 }
 
 .site-nav a:focus-visible,
+.nav-cta:focus-visible,
 .hero-actions a:focus-visible {
   outline: 2px solid var(--teal-dark);
   outline-offset: 2px;
@@ -1271,10 +1326,38 @@ h1 .gu {
   }
   .benefits { padding: 56px 0; }
   .faq { padding: 56px 0 64px; }
-  .site-nav {
-    gap: 12px;
-    flex-wrap: wrap;
+  /* Three stacked rows made the sticky bar eat a sixth of a phone screen.
+     Row one is the logo and the CTA; the links take row two and scroll
+     sideways if a longer label is ever added. */
+  .header-inner {
+    padding-top: 10px;
+    padding-bottom: 8px;
+    gap: 6px 12px;
   }
+  .brand-logo { height: 28px; }
+  .nav-cta {
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 13.5px;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    gap: 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* room for the current-page underline, which sits 6px below the link */
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a {
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  :target, section[id], .section-head { scroll-margin-top: 112px; }
   .signup { padding: var(--space-14) 0; }
   .showcase,
   .solutions,
@@ -1289,6 +1372,32 @@ h1 .gu {
   .shot-split .frame-phone { margin: 0 auto; }
 }
 
+/* Below about 400px the four nav labels are wider than the screen, so the row
+   scrolls. A fade at its right edge is the only sign that there is more; the
+   scrollbar is hidden because it sat on top of the links. */
+@media (max-width: 400px) {
+  /* The logo and the button together come to 285px at 320px wide, so the
+     button needs the last few back or it drops to a third row. */
+  .brand-logo { height: 26px; }
+  .nav-cta {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .site-nav {
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    scroll-snap-type: x proximity;
+  }
+  .site-nav a { scroll-snap-align: start; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Someone who has asked their system for less movement gets none of the
+     page-to-page cross fade either. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .site-nav a { transition: none; }
 }

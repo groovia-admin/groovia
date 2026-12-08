@@ -628,7 +628,10 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 .legal-form textarea {
   width: 100%;
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
+  /* 16px is a floor, not a style choice: iOS Safari zooms the whole page
+     when a field smaller than this takes focus, and most of our visitors
+     are filling this in on a phone. */
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
   background: var(--bg);
@@ -639,6 +642,30 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 
 .legal-form textarea {
   resize: vertical;
+}
+
+/* A field the person needs to fix: named in its own message, under the
+   field it belongs to, not in one summary at the end of the form. */
+.field-error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--error);
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+.legal-form input[aria-invalid="true"],
+.legal-form textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+/* The notice beside the submit, saying what we do with what was typed. */
+.form-consent {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
 }
 
 .legal-form input:focus-visible,

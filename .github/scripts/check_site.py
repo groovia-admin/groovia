@@ -6,10 +6,15 @@ Catches the three things that have actually broken this site before:
      every submission silently, including legal deletion requests);
   2. an internal link or asset path that points at nothing;
   3. a page that is indexable but missing from sitemap.xml, or listed in
-     sitemap.xml while carrying noindex.
+     sitemap.xml while carrying noindex;
+  4. FAQ structured data that no longer matches the FAQ a visitor reads.
+     Google treats a mismatch as a manual-action risk, and the two are in
+     separate places in the same file, so they drift silently.
 
 Run it from the repository root. Exits non-zero on any failure.
 """
+import html
+import json
 import os
 import re
 import sys
@@ -126,6 +131,54 @@ else:
         robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
         if f"{SITE}/sitemap.xml" not in robots:
             fail("robots.txt does not point at the sitemap")
+
+
+# --- FAQ structured data matches the visible FAQ --------------------------
+# The JSON-LD is generated from the markup, but nothing stops a later edit
+# touching only one of them. Marking up questions a visitor cannot see is
+# exactly what Google's structured-data policy forbids.
+def _plain(frag):
+    frag = re.sub(r"<[^>]+>", "", frag)
+    frag = html.unescape(frag)
+    return re.sub(r"\s+", " ", frag).strip()
+
+
+home = os.path.join(ROOT, "index.html")
+if os.path.exists(home):
+    text = open(home, encoding="utf-8").read()
+    visible = [
+        (_plain(q), _plain(a))
+        for q, a in re.findall(
+            r'<div class="faq-item">\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>\s*</div>',
+            text,
+            re.S,
+        )
+    ]
+    m = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', text, re.S)
+    if not m:
+        fail("index.html has no JSON-LD block")
+    elif not visible:
+        fail("index.html has JSON-LD but no .faq-item markup to check it against")
+    else:
+        try:
+            graph = json.loads(m.group(1).replace("\\u003c", "<")).get("@graph", [])
+        except json.JSONDecodeError as exc:
+            graph = []
+            fail(f"index.html JSON-LD does not parse: {exc}")
+        faqs = [n for n in graph if n.get("@type") == "FAQPage"]
+        if not faqs:
+            fail("index.html JSON-LD has no FAQPage node")
+        else:
+            marked = [
+                (e["name"], e["acceptedAnswer"]["text"])
+                for e in faqs[0].get("mainEntity", [])
+            ]
+            if marked != visible:
+                fail(
+                    "index.html FAQ structured data does not match the visible FAQ "
+                    f"({len(marked)} marked up, {len(visible)} on the page). "
+                    "Regenerate the JSON-LD from the markup."
+                )
 
 # --- report ---------------------------------------------------------------
 if failures:

@@ -473,44 +473,6 @@ p { margin: 0 0 1em 0; color: var(--ink-soft); }
 
 
 /* ===== Fact rows (security, pricing) ===== */
-.fact-list {
-  list-style: none;
-  margin: 0 0 var(--space-6);
-  padding: 0;
-}
-
-.fact-list li {
-  border-top: 1px solid var(--border);
-  padding: var(--space-4) 0;
-}
-
-.fact-list li:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.fact-list strong {
-  display: block;
-  font-family: 'Sora', sans-serif;
-  margin-bottom: var(--space-1);
-}
-
-/* A claim we deliberately do NOT make */
-.not-claimed {
-  border: 1px solid var(--warning);
-  background: var(--warning-light);
-  border-radius: var(--radius);
-  padding: var(--space-5) var(--space-6);
-  margin: var(--space-8) 0;
-}
-
-.not-claimed p {
-  color: var(--warning-dark);
-  margin-bottom: 0;
-}
-
-.not-claimed strong {
-  color: var(--warning-dark);
-}
 
 
 /* Where you are now, and a target big enough for a thumb. */
@@ -1284,6 +1246,11 @@ h1 .gu {
 
 /* Five things to say, five tiles, one row. The type steps down rather than
    the tiles being squeezed at the page's own card size. */
+/* Three across, where a section has three answers rather than four. */
+.card-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .card-grid-5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-5);
@@ -1477,12 +1444,12 @@ h1 .gu {
 /* ===== Pricing packages ===== */
 /* The page's job is sorting a visitor into the right package before they
    write to us, so each card leads with who it is for, not with a figure. */
-.plans {
+.band {
   padding: var(--space-20) 0;
   background: var(--surface-card);
 }
 
-.plans-alt {
+.band-alt {
   background: var(--surface);
 }
 
@@ -1626,7 +1593,7 @@ h1 .gu {
   font-size: var(--text-base);
 }
 
-.plan-cta {
+.cta-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1636,30 +1603,238 @@ h1 .gu {
   border-radius: var(--radius-lg);
 }
 
-.plan-cta > div {
+.cta-panel > div {
   flex: 999 1 420px;
   min-width: 0;
 }
 
-.plan-cta h2 {
+.cta-panel h2 {
   font-size: var(--text-xl);
   color: var(--on-ink);
   margin: 0 0 var(--space-3);
 }
 
-.plan-cta p {
+.cta-panel p {
   margin: 0;
   color: var(--on-ink-muted);
 }
 
-.plan-cta .hero-cta {
+.cta-panel .hero-cta {
   flex: 0 0 auto;
   background: var(--surface-card);
   color: var(--brand-dark);
 }
 
-.plan-cta .hero-cta:hover {
+.cta-panel .hero-cta:hover {
   background: var(--surface-hover);
+}
+
+/* ===== Security page ===== */
+/* Two columns where a claim is easier shown than described: the prose
+   carries the claim, the figure beside it carries the proof. */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.split-title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-5);
+}
+
+.split-text p {
+  max-width: 54ch;
+  color: var(--ink-muted);
+}
+
+.split-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* The figure is a diagram, not a screenshot, so it sits on the quieter
+   surface and keeps the card border the rest of the page uses. */
+.figure-card {
+  margin: 0;
+  padding: var(--space-8);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.band .figure-card {
+  background: var(--surface-card);
+}
+
+.figure-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-card figcaption {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-faint);
+}
+
+/* The payment-flow diagram. Two nodes joined by a solid arrow for the
+   money, and a dashed drop to GrooVia for everything that is not the
+   money. The two connectors must not look alike: that difference is the
+   whole claim the figure is making. */
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flow-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.flow-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  background: var(--surface-card);
+  border: 1.5px solid var(--surface-border);
+  border-radius: var(--radius);
+}
+
+.flow-node strong {
+  font-family: 'Sora', sans-serif;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.flow-node span {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--ink-faint);
+}
+
+.flow-node-brand {
+  flex: 0 1 auto;
+  min-width: 220px;
+  background: var(--surface-hover);
+  border-color: var(--brand);
+}
+
+.flow-arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 118px;
+}
+
+.flow-arrow-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--brand-dark);
+}
+
+.flow-arrow-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--brand);
+}
+
+/* Arrowheads are borders rather than a glyph, so they take the brand
+   colour from the same token as the line they sit on. */
+.flow-arrow-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--brand);
+}
+
+.flow-link {
+  display: block;
+  width: 0;
+  height: var(--space-5);
+  border-left: 2px dashed var(--surface-border);
+}
+
+.flow-link-label {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}
+
+/* A small mark above each card title. Line icons at one weight, on the
+   quiet surface, so they read as signposts and not as illustration. */
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-hover);
+  color: var(--brand-dark);
+}
+
+.card-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Saying what the product is NOT is the most load-bearing paragraph on
+   the page, so it gets a panel of its own rather than a warning colour,
+   which would read as a problem rather than as a deliberate answer. */
+.honest {
+  max-width: 820px;
+  padding: var(--space-8) var(--space-10);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.honest h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.honest p {
+  color: var(--ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.honest p:last-child {
+  margin-bottom: 0;
 }
 
 /* ===== Responsive ===== */
@@ -1674,10 +1849,14 @@ h1 .gu {
   .signup-grid {
     gap: var(--space-10);
   }
+  .split-grid {
+    gap: var(--space-10);
+  }
 }
 
 @media (max-width: 900px) {
-  .card-grid {
+  .card-grid,
+  .card-grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
   .plan-grid,
@@ -1686,6 +1865,13 @@ h1 .gu {
   }
   .plan-included ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+  .honest {
+    padding: var(--space-6) var(--space-8);
   }
   .how-grid,
   .signup-grid,
@@ -1725,6 +1911,7 @@ h1 .gu {
   .wrap { padding: 0 20px; }
   .hero { padding: 64px 0 48px; }
   .card-grid,
+  .card-grid-3,
   .card-grid-5,
   .shot-grid {
     grid-template-columns: 1fr;
@@ -1756,10 +1943,27 @@ h1 .gu {
   }
   .tile-lead .tile-head { padding: var(--space-6) var(--space-6) var(--space-4); }
   .signup .legal-form { padding: var(--space-6); }
-  .plans { padding: var(--space-14) 0; }
+  .band { padding: var(--space-14) 0; }
   .plan,
   .plan-included,
-  .plan-cta { padding: var(--space-6); }
+  .cta-panel { padding: var(--space-6); }
+  .honest { padding: var(--space-6); border-left-width: 3px; }
+  .figure-card { padding: var(--space-5); }
+  /* The row becomes a column, so the money arrow has to turn with it. */
+  .flow-row { flex-direction: column; gap: var(--space-2); }
+  .flow-arrow { width: 100%; min-width: 0; }
+  .flow-arrow-line { width: 2px; height: var(--space-6); margin: 0 auto; }
+  .flow-arrow-line::after {
+    right: auto;
+    left: -4px;
+    top: auto;
+    bottom: -1px;
+    border-top: 8px solid var(--brand);
+    border-bottom: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+  }
+  .flow-node-brand { min-width: 0; align-self: stretch; }
   .plan-included ul { grid-template-columns: 1fr; }
   .plan:hover { transform: none; }
   .benefits { padding: 56px 0; }

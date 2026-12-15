@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-on-background font-sans text-body-md;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-primary text-on-primary;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-container-low;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-outline-variant rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-outline;
+  }
+}
+
+@layer components {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .container-main {
+    @apply max-w-container mx-auto px-4 md:px-8;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Legal document styles */
+.legal-content h2 {
+  @apply font-display text-2xl md:text-3xl font-semibold mt-12 mb-4 text-on-surface scroll-mt-24;
+}
+
+.legal-content h3 {
+  @apply font-display text-xl md:text-2xl font-semibold mt-8 mb-3 text-on-surface;
+}
+
+.legal-content h4 {
+  @apply font-display text-lg font-semibold mt-6 mb-2 text-on-surface;
+}
+
+.legal-content p {
+  @apply text-on-surface-variant leading-relaxed mb-4;
+}
+
+.legal-content ul {
+  @apply list-disc pl-6 mb-4 space-y-2 text-on-surface-variant;
+}
+
+.legal-content ol {
+  @apply list-decimal pl-6 mb-4 space-y-2 text-on-surface-variant;
+}
+
+.legal-content li {
+  @apply leading-relaxed;
+}
+
+.legal-content a {
+  @apply text-primary hover:underline font-medium;
+}
+
+.legal-content strong {
+  @apply text-on-surface font-semibold;
+}
+
+.legal-content table {
+  @apply w-full border-collapse my-6 text-sm;
+}
+
+.legal-content thead {
+  @apply bg-primary/5;
+}
+
+.legal-content th {
+  @apply text-left p-3 border border-outline-variant font-semibold text-on-surface;
+}
+
+.legal-content td {
+  @apply p-3 border border-outline-variant text-on-surface-variant;
+}
+
+.legal-content .section-block {
+  @apply scroll-mt-24;
+}
+
+.legal-content .highlight-box {
+  @apply p-4 rounded-xl bg-primary/5 border border-primary/20 my-6;
+}
+
+.legal-content .warning-box {
+  @apply p-4 rounded-xl bg-tertiary/5 border border-tertiary/20 my-6;
+}
